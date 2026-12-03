@@ -1,37 +1,59 @@
-// OOPS office defines
+// APDS-C, the "civilian" branch. Goods you don't know you will need.
 
 /obj/structure/vampdoor/glass/oops_office
-	name = "OOPS delivery office"
-	lock_id = "oops"
+	name = "APDS-C garage"
+	lock_id = "apds_civ"
 	lockpick_difficulty = 12
 
 /obj/structure/delivery_board/oops_office
-	name = "OOPS delivery assigment board"
-	delivery_employer_tag = "oops"
-	desc = "The OOPS Delivery Service is said to be ran by the same forces that established and maintain the San Francisco nightly delivery market and the ones ultimately setting and surprisingly, diligently following their own rules per securing the surplus of each night's crate 'trade'. Contracts taken from this board will aid the OOPS service in maintaining the market for everyone involved, however this will also have the side effect of filling the coffers of the powers running the company for their unknown ends."
-
-/area/vtm/interior/delivery/oops_office
-	name = "OOPS delivery office"
-	delivery_employer_tag = "oops"
+	name = "APDS-C delivery system terminal"
+	delivery_employer_tag = "apds_civ"
+	lore_text = "</i><p><b>The text on the monitor reads:</b></p><i>\
+	<p>APDS-C is the Civilian branch of the Automated Package Delivery System, an automated delivery startup running tests in the area. This branch handles critical deliveries to regular civilians based on urgent need, as predicted by our system. </p>\
+	<p><b>How we work:</b></p>\
+	<p>Select homes, places of business and other important locations have been fitted with an official APDS receiver system. The system seamlessly integrates itself into any electronic devices and uses the data collected to streamline deliveries for what you need the most.</p>\
+	<p>Currently we are not accepting new members of the program, but we are always looking for driving Contractors!</p>" // You may think that the italics tag is reversed on the top line, but its not, trust me.
+	crate_types = list(
+		"red" = list(
+			"cargo_name" = "Last Minute Gifts",
+			"color" = "#7c1313",
+			"desc" = "A personal gift, picked based on analysis of a persons activity, calendar, mail and shopping history, ordered by a close friend or relative.",
+			),
+		"blue" = list(
+			"cargo_name" = "Unexpected Prescription",
+			"color" = "#202bca",
+			"desc" = "Anything from over the counter painkillers to specific, controlled medicine, legally prescribed by a doctor, delivered to someone our data shows will need it in the coming day.",
+			),
+		"yellow" = list(
+			"cargo_name" = "Food and Water",
+			"color" = "#b8ac3f",
+			"desc" = "A package of basic food and water, sealed and refrigerated, ordered by a customer in need.",
+			),
+		"green" = list(
+			"cargo_name" = "Lost Correspondence",
+			"color" = "#165f29",
+			"desc" = "A long lost letter of great importance, found in the depths of the mail delivery system. Urgently needed by its recipient.",
+			),
+		)
 
 /area/vtm/interior/delivery_garage/oops_office
-	name = "OOPS delivery office - Garage"
-	delivery_employer_tag = "oops"
+	name = "APDS-C Garage"
+	delivery_employer_tag = "apds_civ"
 
 /obj/effect/landmark/delivery_truck_beacon/oops_office
 	spawn_dir = WEST
-	delivery_employer_tag = "oops"
+	delivery_employer_tag = "apds_civ"
 
-// Camarilla variant
+// APDS-P, the "premium" variant. Delivering just what people in power deserve.
 
 /obj/structure/vampdoor/glass/mt_office
-	name = "Millenium Tower delivery garage"
-	lock_id = "millenium_delivery"
+	name = "APDS-P delivery garage"
+	lock_id = "apds_corp"
 	lockpick_difficulty = 12
 
 /obj/structure/delivery_board/mt_office
-	name = "Millenium Tower delivery assigment board"
-	delivery_employer_tag = "millenium_delivery"
+	name = "APDS-P delivery system terminal"
+	delivery_employer_tag = "apds_corp"
 	desc = "The Millenium Tower Delivery Service was established once the Ventrue caught on and adopted the OOPS model for themselves and serves as a Camarilla-backed member of the delivery market. Camarilla related deliveries focus more on private matters of the cities Kindred and working for this Service will help the Camarilla secure the nightly market surplus for their own means."
 	crate_types = list(
 		"red" = list(
@@ -58,22 +80,22 @@
 
 /area/vtm/interior/delivery_garage/mt_office
 	name = "Millenium Tower delivery office - Garage"
-	delivery_employer_tag = "millenium_delivery"
+	delivery_employer_tag = "apds_corp"
 
 /obj/effect/landmark/delivery_truck_beacon/mt_office
 	spawn_dir = NORTH
-	delivery_employer_tag = "millenium_delivery"
+	delivery_employer_tag = "apds_corp"
 
 //Anarchs
 
 /obj/structure/vampdoor/glass/bar_office
 	name = "Bar delivery garage"
-	lock_id = "bar_delivery"
+	lock_id = "apds_crim"
 	lockpick_difficulty = 12
 
 /obj/structure/delivery_board/bar_office
 	name = "Bar delivery assigment board"
-	delivery_employer_tag = "bar_delivery"
+	delivery_employer_tag = "apds_crim"
 	desc = "The Bar Delivery Service is the Anarch-backed entry onto the deliver market and while initially mostly established to get on the local Camarilla representations nerves, has since grown to its own fully fledged member of the market and serves to provide much needed funds to Anarch aligned partners outside of the city."
 	crate_types = list(
 		"red" = list(
@@ -100,8 +122,8 @@
 
 /area/vtm/interior/delivery_garage/bar_office
 	name = "Bar delivery office - Garage"
-	delivery_employer_tag = "bar_delivery"
+	delivery_employer_tag = "apds_crim"
 
 /obj/effect/landmark/delivery_truck_beacon/bar_office
 	spawn_dir = SOUTH
-	delivery_employer_tag = "bar_delivery"
+	delivery_employer_tag = "apds_crim"

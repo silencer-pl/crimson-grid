@@ -26,21 +26,21 @@
 
 /datum/delivery_datum/proc/create_stats_table()
 	GLOB.delivery_stats = list(
-		"oops" = list(
+		"apds_civ" = list(
 			"income" = 0,
 			"grade" = 0,
 			"completed" = 0,
 			"completed_recievers" = 0,
 			"delivered_crates" = 0,
 		),
-		"millenium_delivery" = list(
+		"apds_corp" = list(
 			"income" = 0,
 			"grade" = 0,
 			"completed" = 0,
 			"completed_recievers" = 0,
 			"delivered_crates" = 0,
 		),
-		"bar_delivery" = list(
+		"apds_crim" = list(
 			"income" = 0,
 			"grade" = 0,
 			"completed" = 0,
@@ -602,33 +602,33 @@
 /datum/controller/subsystem/ticker/proc/calculate_transportation_winners()
 	var/list/results_array = list(
 		"income" = list(
-			"oops" = GLOB.delivery_stats["oops"]["income"],
-			"millenium_delivery" = GLOB.delivery_stats["millenium_delivery"]["income"],
-			"bar_delivery" = GLOB.delivery_stats["bar_delivery"]["income"],
+			"apds_civ" = GLOB.delivery_stats["apds_civ"]["income"],
+			"apds_corp" = GLOB.delivery_stats["apds_corp"]["income"],
+			"apds_crim" = GLOB.delivery_stats["apds_crim"]["income"],
 		),
 		"averages" = list(
-			"oops" = 0,
-			"millenium_delivery" = 0,
-			"bar_delivery" = 0,
+			"apds_civ" = 0,
+			"apds_corp" = 0,
+			"apds_crim" = 0,
 		),
 		"completed_recievers" = list(
-			"oops" = GLOB.delivery_stats["oops"]["completed_recievers"],
-			"millenium_delivery" = GLOB.delivery_stats["millenium_delivery"]["completed_recievers"],
-			"bar_delivery" = GLOB.delivery_stats["bar_delivery"]["completed_recievers"],
+			"apds_civ" = GLOB.delivery_stats["apds_civ"]["completed_recievers"],
+			"apds_corp" = GLOB.delivery_stats["apds_corp"]["completed_recievers"],
+			"apds_crim" = GLOB.delivery_stats["apds_crim"]["completed_recievers"],
 		),
 		"crates" = list(
-			"oops" = GLOB.delivery_stats["oops"]["delivered_crates"],
-			"millenium_delivery" = GLOB.delivery_stats["millenium_delivery"]["delivered_crates"],
-			"bar_delivery" = GLOB.delivery_stats["bar_delivery"]["delivered_crates"],
+			"apds_civ" = GLOB.delivery_stats["apds_civ"]["delivered_crates"],
+			"apds_corp" = GLOB.delivery_stats["apds_corp"]["delivered_crates"],
+			"apds_crim" = GLOB.delivery_stats["apds_crim"]["delivered_crates"],
 		)
 	)
 
-	if(GLOB.delivery_stats["oops"]["completed"] > 0)
-		results_array["averages"]["oops"] = round((GLOB.delivery_stats["oops"]["grade"] / GLOB.delivery_stats["oops"]["completed"]),0.1)
-	if(GLOB.delivery_stats["millenium_delivery"]["completed"] > 0)
-		results_array["averages"]["millenium_delivery"] = round((GLOB.delivery_stats["millenium_delivery"]["grade"] / GLOB.delivery_stats["millenium_delivery"]["completed"]),0.1)
-	if(GLOB.delivery_stats["bar_delivery"]["completed"] > 0)
-		results_array["averages"]["bar_delivery"] = round((GLOB.delivery_stats["millenium_delivery"]["grade"] / GLOB.delivery_stats["millenium_delivery"]["completed"]),0.1)
+	if(GLOB.delivery_stats["apds_civ"]["completed"] > 0)
+		results_array["averages"]["apds_civ"] = round((GLOB.delivery_stats["apds_civ"]["grade"] / GLOB.delivery_stats["apds_civ"]["completed"]),0.1)
+	if(GLOB.delivery_stats["apds_corp"]["completed"] > 0)
+		results_array["averages"]["apds_corp"] = round((GLOB.delivery_stats["apds_corp"]["grade"] / GLOB.delivery_stats["apds_corp"]["completed"]),0.1)
+	if(GLOB.delivery_stats["apds_crim"]["completed"] > 0)
+		results_array["averages"]["apds_crim"] = round((GLOB.delivery_stats["apds_corp"]["grade"] / GLOB.delivery_stats["apds_corp"]["completed"]),0.1)
 
 	var/list/winners = list(
 		"income" = "none",
@@ -637,32 +637,32 @@
 		"crates" = "none",
 		)
 
-	if(results_array["income"]["oops"] > results_array["income"]["millenium_delivery"] && results_array["income"]["oops"] > results_array["income"]["bar_delivery"])
-		winners["income"] = "oops"
-	if(results_array["averages"]["oops"] > results_array["averages"]["millenium_delivery"] && results_array["averages"]["oops"] > results_array["averages"]["bar_delivery"])
-		winners["averages"] = "oops"
-	if(results_array["completed_recievers"]["oops"] > results_array["completed_recievers"]["millenium_delivery"] && results_array["completed_recievers"]["oops"] > results_array["completed_recievers"]["bar_delivery"])
-		winners["completed_recievers"] = "oops"
-	if(results_array["crates"]["oops"] > results_array["crates"]["millenium_delivery"] && results_array["crates"]["oops"] > results_array["crates"]["bar_delivery"])
-		winners["crates"] = "oops"
+	if(results_array["income"]["apds_civ"] > results_array["income"]["apds_corp"] && results_array["income"]["apds_civ"] > results_array["income"]["apds_crim"])
+		winners["income"] = "apds_civ"
+	if(results_array["averages"]["apds_civ"] > results_array["averages"]["apds_corp"] && results_array["averages"]["apds_civ"] > results_array["averages"]["apds_crim"])
+		winners["averages"] = "apds_civ"
+	if(results_array["completed_recievers"]["apds_civ"] > results_array["completed_recievers"]["apds_corp"] && results_array["completed_recievers"]["apds_civ"] > results_array["completed_recievers"]["apds_crim"])
+		winners["completed_recievers"] = "apds_civ"
+	if(results_array["crates"]["apds_civ"] > results_array["crates"]["apds_corp"] && results_array["crates"]["apds_civ"] > results_array["crates"]["apds_crim"])
+		winners["crates"] = "apds_civ"
 
-	if(results_array["income"]["millenium_delivery"] > results_array["income"]["oops"] && results_array["income"]["millenium_delivery"] > results_array["income"]["bar_delivery"])
-		winners["income"] = "millenium_delivery"
-	if(results_array["averages"]["millenium_delivery"] > results_array["averages"]["oops"] && results_array["averages"]["millenium_delivery"] > results_array["averages"]["bar_delivery"])
-		winners["averages"] = "millenium_delivery"
-	if(results_array["completed_recievers"]["millenium_delivery"] > results_array["completed_recievers"]["oops"] && results_array["completed_recievers"]["millenium_delivery"] > results_array["completed_recievers"]["bar_delivery"])
-		winners["completed_recievers"] = "millenium_delivery"
-	if(results_array["crates"]["millenium_delivery"] > results_array["crates"]["oops"] && results_array["crates"]["millenium_delivery"] > results_array["crates"]["bar_delivery"])
-		winners["crates"] = "millenium_delivery"
+	if(results_array["income"]["apds_corp"] > results_array["income"]["apds_civ"] && results_array["income"]["apds_corp"] > results_array["income"]["apds_crim"])
+		winners["income"] = "apds_corp"
+	if(results_array["averages"]["apds_corp"] > results_array["averages"]["apds_civ"] && results_array["averages"]["apds_corp"] > results_array["averages"]["apds_crim"])
+		winners["averages"] = "apds_corp"
+	if(results_array["completed_recievers"]["apds_corp"] > results_array["completed_recievers"]["apds_civ"] && results_array["completed_recievers"]["apds_corp"] > results_array["completed_recievers"]["apds_crim"])
+		winners["completed_recievers"] = "apds_corp"
+	if(results_array["crates"]["apds_corp"] > results_array["crates"]["apds_civ"] && results_array["crates"]["apds_corp"] > results_array["crates"]["apds_crim"])
+		winners["crates"] = "apds_corp"
 
-	if(results_array["income"]["bar_delivery"] > results_array["income"]["millenium_delivery"] && results_array["income"]["bar_delivery"] > results_array["income"]["oops"])
-		winners["income"] = "bar_delivery"
-	if(results_array["averages"]["bar_delivery"] > results_array["averages"]["millenium_delivery"] && results_array["averages"]["bar_delivery"] > results_array["averages"]["oops"])
-		winners["averages"] = "bar_delivery"
-	if(results_array["completed_recievers"]["bar_delivery"] > results_array["completed_recievers"]["millenium_delivery"] && results_array["completed_recievers"]["bar_delivery"] > results_array["completed_recievers"]["oops"])
-		winners["completed_recievers"] = "bar_delivery"
-	if(results_array["crates"]["bar_delivery"] > results_array["crates"]["millenium_delivery"] && results_array["crates"]["bar_delivery"] > results_array["crates"]["oops"])
-		winners["crates"] = "bar_delivery"
+	if(results_array["income"]["apds_crim"] > results_array["income"]["apds_corp"] && results_array["income"]["apds_crim"] > results_array["income"]["apds_civ"])
+		winners["income"] = "apds_crim"
+	if(results_array["averages"]["apds_crim"] > results_array["averages"]["apds_corp"] && results_array["averages"]["apds_crim"] > results_array["averages"]["apds_civ"])
+		winners["averages"] = "apds_crim"
+	if(results_array["completed_recievers"]["apds_crim"] > results_array["completed_recievers"]["apds_corp"] && results_array["completed_recievers"]["apds_crim"] > results_array["completed_recievers"]["apds_civ"])
+		winners["completed_recievers"] = "apds_crim"
+	if(results_array["crates"]["apds_crim"] > results_array["crates"]["apds_corp"] && results_array["crates"]["apds_crim"] > results_array["crates"]["apds_civ"])
+		winners["crates"] = "apds_crim"
 
 	return winners
 
@@ -676,73 +676,73 @@
 
 	var/list/winner_array = calculate_transportation_winners()
 
-	if(GLOB.delivery_stats["oops"]["delivered_crates"] > 0)
+	if(GLOB.delivery_stats["apds_civ"]["delivered_crates"] > 0)
 
 		parts += "<b>OOPS Delivery Service</b><br>"
 		var/text_color = "#ffffff"
-		if(GLOB.delivery_stats["oops"]["completed"] > 0)
-			if(winner_array["averages"] == "oops") text_color = "#fffb2b"
-			parts += {"<span style="color: [text_color];">Grade Average: <b>[GLOB.delivery_stats["oops"]["grade"] / GLOB.delivery_stats["oops"]["completed"]]</span></b><br>"}
+		if(GLOB.delivery_stats["apds_civ"]["completed"] > 0)
+			if(winner_array["averages"] == "apds_civ") text_color = "#fffb2b"
+			parts += {"<span style="color: [text_color];">Grade Average: <b>[GLOB.delivery_stats["apds_civ"]["grade"] / GLOB.delivery_stats["apds_civ"]["completed"]]</span></b><br>"}
 			text_color = "#ffffff"
-		if(winner_array["completed_recievers"] == "oops") text_color = "#fffb2b"
-		parts += {"<span style="color: [text_color];">Recievers Completed: <b>[GLOB.delivery_stats["oops"]["completed_recievers"]]</span></b><br>"}
+		if(winner_array["completed_recievers"] == "apds_civ") text_color = "#fffb2b"
+		parts += {"<span style="color: [text_color];">Recievers Completed: <b>[GLOB.delivery_stats["apds_civ"]["completed_recievers"]]</span></b><br>"}
 		text_color = "#ffffff"
-		if(winner_array["crates"] == "oops") text_color = "#fffb2b"
-		parts += {"<span style="color: [text_color];">Crates Delivered: <b>[GLOB.delivery_stats["oops"]["delivered_crates"]]</span></b><br>"}
+		if(winner_array["crates"] == "apds_civ") text_color = "#fffb2b"
+		parts += {"<span style="color: [text_color];">Crates Delivered: <b>[GLOB.delivery_stats["apds_civ"]["delivered_crates"]]</span></b><br>"}
 		text_color = "#ffffff"
-		if(winner_array["income"] == "oops") text_color = "#fffb2b"
-		parts += {"<br><b><span style="color: [text_color];">TOTAL INCOME: [GLOB.delivery_stats["oops"]["income"]]</span></b><br>"}
+		if(winner_array["income"] == "apds_civ") text_color = "#fffb2b"
+		parts += {"<br><b><span style="color: [text_color];">TOTAL INCOME: [GLOB.delivery_stats["apds_civ"]["income"]]</span></b><br>"}
 
 	parts += "</p><p>"
 
-	if(GLOB.delivery_stats["millenium_delivery"]["delivered_crates"] > 0)
+	if(GLOB.delivery_stats["apds_corp"]["delivered_crates"] > 0)
 
 		parts += "<b>Millenium Tower Delivery Service</b><br>"
 
 		var/text_color = "#ffffff"
-		if(GLOB.delivery_stats["millenium_delivery"]["completed"] > 0)
-			if(winner_array["averages"] == "millenium_delivery") text_color = "#fffb2b"
-			parts += {"<span style="color: [text_color];">Grade Average: <b>[GLOB.delivery_stats["millenium_delivery"]["grade"] / GLOB.delivery_stats["millenium_delivery"]["completed"]]</span></b><br>"}
+		if(GLOB.delivery_stats["apds_corp"]["completed"] > 0)
+			if(winner_array["averages"] == "apds_corp") text_color = "#fffb2b"
+			parts += {"<span style="color: [text_color];">Grade Average: <b>[GLOB.delivery_stats["apds_corp"]["grade"] / GLOB.delivery_stats["apds_corp"]["completed"]]</span></b><br>"}
 			text_color = "#ffffff"
-		if(winner_array["completed_recievers"] == "millenium_delivery") text_color = "#fffb2b"
-		parts += {"<span style="color: [text_color];">Recievers Completed: <b>[GLOB.delivery_stats["millenium_delivery"]["completed_recievers"]]</span></b><br>"}
+		if(winner_array["completed_recievers"] == "apds_corp") text_color = "#fffb2b"
+		parts += {"<span style="color: [text_color];">Recievers Completed: <b>[GLOB.delivery_stats["apds_corp"]["completed_recievers"]]</span></b><br>"}
 		text_color = "#ffffff"
-		if(winner_array["crates"] == "millenium_delivery") text_color = "#fffb2b"
-		parts += {"<span style="color: [text_color];">Crates Delivered: <b>[GLOB.delivery_stats["millenium_delivery"]["delivered_crates"]]</span></b><br>"}
+		if(winner_array["crates"] == "apds_corp") text_color = "#fffb2b"
+		parts += {"<span style="color: [text_color];">Crates Delivered: <b>[GLOB.delivery_stats["apds_corp"]["delivered_crates"]]</span></b><br>"}
 		text_color = "#ffffff"
-		if(winner_array["income"] == "millenium_delivery") text_color = "#fffb2b"
-		parts += {"<br><b><span style="color: [text_color];">TOTAL INCOME: [GLOB.delivery_stats["millenium_delivery"]["income"]]</span></b><br>"}
+		if(winner_array["income"] == "apds_corp") text_color = "#fffb2b"
+		parts += {"<br><b><span style="color: [text_color];">TOTAL INCOME: [GLOB.delivery_stats["apds_corp"]["income"]]</span></b><br>"}
 
 	parts += "</p><p>"
 
-	if(GLOB.delivery_stats["bar_delivery"]["delivered_crates"] > 0)
+	if(GLOB.delivery_stats["apds_crim"]["delivered_crates"] > 0)
 
 		parts += "<b>Bar Delivery Service</b><br>"
 
 		var/text_color = "#ffffff"
-		if(GLOB.delivery_stats["bar_delivery"]["completed"] > 0)
-			if(winner_array["averages"] == "bar_delivery") text_color = "#fffb2b"
-			parts += {"<span style="color: [text_color];">Grade Average: <b>[GLOB.delivery_stats["bar_delivery"]["grade"] / GLOB.delivery_stats["bar_delivery"]["completed"]]</span></b><br>"}
+		if(GLOB.delivery_stats["apds_crim"]["completed"] > 0)
+			if(winner_array["averages"] == "apds_crim") text_color = "#fffb2b"
+			parts += {"<span style="color: [text_color];">Grade Average: <b>[GLOB.delivery_stats["apds_crim"]["grade"] / GLOB.delivery_stats["apds_crim"]["completed"]]</span></b><br>"}
 			text_color = "#ffffff"
-		if(winner_array["completed_recievers"] == "bar_delivery") text_color = "#fffb2b"
-		parts += {"<span style="color: [text_color];">Recievers Completed: <b>[GLOB.delivery_stats["bar_delivery"]["completed_recievers"]]</span></b><br>"}
+		if(winner_array["completed_recievers"] == "apds_crim") text_color = "#fffb2b"
+		parts += {"<span style="color: [text_color];">Recievers Completed: <b>[GLOB.delivery_stats["apds_crim"]["completed_recievers"]]</span></b><br>"}
 		text_color = "#ffffff"
-		if(winner_array["crates"] == "bar_delivery") text_color = "#fffb2b"
-		parts += {"<span style="color: [text_color];">Crates Delivered: <b>[GLOB.delivery_stats["bar_delivery"]["delivered_crates"]]</span></b><br>"}
+		if(winner_array["crates"] == "apds_crim") text_color = "#fffb2b"
+		parts += {"<span style="color: [text_color];">Crates Delivered: <b>[GLOB.delivery_stats["apds_crim"]["delivered_crates"]]</span></b><br>"}
 		text_color = "#ffffff"
-		if(winner_array["income"] == "bar_delivery") text_color = "#fffb2b"
-		parts += {"<br><b><span style="color: [text_color];">TOTAL INCOME: [GLOB.delivery_stats["bar_delivery"]["income"]]</span></b><br>"}
+		if(winner_array["income"] == "apds_crim") text_color = "#fffb2b"
+		parts += {"<br><b><span style="color: [text_color];">TOTAL INCOME: [GLOB.delivery_stats["apds_crim"]["income"]]</span></b><br>"}
 
 	parts += "</p><p>"
 
 	switch(winner_array["income"])
 		if("none")
 			parts += "No surplus profits were generated by the delivery network in the city. The businesses continue as they are, without any significant influence over them.<br>"
-		if("oops")
+		if("apds_civ")
 			parts += "As the <b>OOPS Delivery Service</b> maintains its monopoly over the city's nightly delivery service market, surplus profits generated from the deliveries <b>head right to the unknown forces behind the entire operation</b>, benefiting mostly themselves and those who work for them."
-		if("millenium_delivery")
+		if("apds_corp")
 			parts += "The <b>Millenium Tower Delivery Service</b> secures the biggest share of the city's delivery market and <b>secures the surplus profits from the night in the name of the Camarilla</b> who moves the funds support Camarilla-aligned interests outside of the city.<br>"
-		if("bar_delivery")
+		if("apds_crim")
 			parts += "The <b>Bar Delivery Service</b> secures the majority of the night's delivery market share and receives the surplus profits from the market. The funds are handed out, according to need, <b>to interests aligned with the Anarch movement outside of the city.</b><br>"
 
 	parts += "</p>"

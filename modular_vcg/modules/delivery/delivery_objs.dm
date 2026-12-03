@@ -97,28 +97,39 @@
 	var/delivery_started = 0
 	var/delivery_employer_tag = "default"
 	var/next_delivery_timestamp
+	var/lore_text = "Hi! I'm an empty lore text. Please feed me!"
 	var/list/crate_types = list(
 		"red" = list(
-			"cargo_name" = "Cleaning Supplies",
+			"cargo_name" = "Red Crate",
 			"color" = "#7c1313",
-			"desc" = "Red tinted crates typically contain cleaning supplies, including cleaning chemicals, replacement mops, rags and personal safety equipment.",
+			"desc" = "Hello, I'm a generic description for the red crate type. If you can see me, someone misconfirugred a dispenser, teehee",
 			),
 		"blue" = list(
-			"cargo_name" = "Maintenance Supplies",
+			"cargo_name" = "Blue Crate",
 			"color" = "#202bca",
-			"desc" = "Anything and everything related to maintaining electronics in a store or house - replacement batteries, light bulbs, electronic components as well as tools needed to replace and fix devices using them. ",
+			"desc" = "Hello, I'm a generic description for the blue crate type. If you can see me, someone misconfirugred a dispenser, teehee",
 			),
 		"yellow" = list(
-			"cargo_name" = "Equipment and Electronics",
+			"cargo_name" = "Yellow Crate",
 			"color" = "#b8ac3f",
-			"desc" = "Large items like computers and other electronics, lightning and ventilation systems, AC units as well as shelving and furniture typically in separate elements and needing further assembly. Also, tools required for the assembly of the above.",
+			"desc" = "Hello, I'm a generic description for the yellow crate type. If you can see me, someone misconfirugred a dispenser, teehee",
 			),
 		"green" = list(
-			"cargo_name" = "Personal Items",
+			"cargo_name" = "Green Crate",
 			"color" = "#165f29",
-			"desc" = "Private correspondence and deliveries marked as private. It could be cargo belonging to other crates but earmarked for private delivery due to private reselling or personal use. Typically, just mail but shipped in bulk. ",
+			"desc" = "Hello, I'm a generic description for the green crate type. If you can see me, someone misconfirugred a dispenser, teehee",
 			),
 		)
+
+/obj/structure/delivery_board/proc/add_deep_lore()
+	AddElement(/datum/element/examine_lore, \
+		lore_hint = span_notice("Some text seems to be permanently displayed on the monitor. Examine again to read it."), \
+		lore = lore_text \
+	)
+
+/obj/structure/delivery_board/Initialize(mapload)
+	. = ..()
+	add_deep_lore()
 
 /obj/structure/delivery_board/proc/delivery_icon()
 	icon_state = free_icon
@@ -378,7 +389,7 @@
 	dispensed_crate.source_dispenser = src
 	dispensed_crate.name += " - [key_item.delivery.crate_designations["[crate_type]"]["cargo_name"]]"
 	dispensed_crate.color = key_item.delivery.crate_designations["[crate_type]"]["color"]
-	dispensed_crate.desc += " [key_item.delivery.crate_designations["[crate_type]"]["desc"]]"
+	dispensed_crate.lore_text += " [key_item.delivery.crate_designations["[crate_type]"]["desc"]]"
 	dispensed_crate.update_icon()
 	playsound(src,'modular_vcg/modules/delivery/sounds/cargocrate_unload.ogg',50,10)
 	key_item.delivery.delivery_score["dispensed_crates"] += 1
@@ -440,13 +451,21 @@
 	density = 1
 	icon = 'modular_darkpack/master_files/icons/obj/storage/crates32x32.dmi'
 	icon_state = "crate"
+	var/lore_text = "This is an empty lore text. Someone forgot to fill me out. Please complain."
 	var/datum/delivery_datum/delivery
 	var/obj/structure/delivery_dispenser/source_dispenser
 	var/crate_type
 
+/obj/structure/delivery_crate/proc/add_deep_lore()
+	AddElement(/datum/element/examine_lore, \
+		lore_hint = span_notice("Examine the crate again to read the tag!"), \
+		lore = lore_text \
+	)
+
 /obj/structure/delivery_crate/Initialize()
 	if(crate_type) name = initial(name) + " - [crate_type]"
 	AddElement(/datum/element/climbable)
+	add_deep_lore()
 	. = ..()
 
 /obj/structure/delivery_crate/Destroy()
